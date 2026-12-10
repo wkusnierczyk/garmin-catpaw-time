@@ -3,7 +3,7 @@
 make icons hands render() to garmin-graphics-generator, which draws it at each size the products
 ask for. The shapes are the face's own, from tools/make-artwork.py, at the icon's proportions.
 Run as a script with "check", it compares every icon's pixels with what it draws, which the
-generator's own check does not. Needs the Pillow the Makefile names.
+generator's own check does not (with the tolerance of make check-artwork). Needs the Pillow the Makefile names.
 """
 import glob
 import importlib.util
@@ -57,7 +57,7 @@ def check():
     wrong = [] if icons else ['resources-icon-*/: no icons']
     for path in icons + [os.path.join(ROOT, 'resources', 'drawables', 'launcher_icon.png')]:
         with Image.open(path) as image:
-            if image.convert('RGB').tobytes() != render(image.width).tobytes():
+            if not artwork.alike(image.convert('RGB'), render(image.width)):
                 wrong.append(os.path.relpath(path, ROOT))
     for name in wrong:
         print(f"  FAIL  {name} must be what tools/launcher_icon.py draws; run make icons")
