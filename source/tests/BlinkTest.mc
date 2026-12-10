@@ -33,12 +33,20 @@ class BlinkTest {
         return true;
     }
 
-    // With random at a half every gap is the interval itself.
+    (:test)
+    static function theFirstBlinkIsAnywhereInTheInterval(logger as Test.Logger) as Boolean {
+        Test.assertEqual(Blink.first(10, 0.0), 1);
+        Test.assertEqual(Blink.first(10, 1.0), 10);
+        Test.assertEqual(Blink.first(30, 0.5), 16);
+        return true;
+    }
+
+    // With random at a half the first blink is 6 s on, and every gap after it the interval itself.
     (:test)
     static function aCasualBlinkLastsOneSecondAndComesBack(logger as Test.Logger) as Boolean {
         var blink = new CasualBlink();
         for (var now = 100; now <= 130; now++) {
-            var due = now == 110 || now == 120 || now == 130;
+            var due = now == 106 || now == 116 || now == 126;
             Test.assertEqualMessage(blink.isShut(now, 10, 0.5), due, "at " + now);
             Test.assertEqualMessage(blink.isShut(now, 10, 0.5), due, "at " + now + ", drawn again");
         }
@@ -50,7 +58,7 @@ class BlinkTest {
         var blink = new CasualBlink();
         Test.assertEqual(blink.isShut(100, 10, 0.5), false);
         Test.assertEqualMessage(blink.isShut(500, 10, 0.5), false, "long after it was due");
-        Test.assertEqualMessage(blink.isShut(510, 10, 0.5), true, "a gap after waking");
+        Test.assertEqualMessage(blink.isShut(506, 10, 0.5), true, "a first gap after waking");
         return true;
     }
 
@@ -59,8 +67,8 @@ class BlinkTest {
         var blink = new CasualBlink();
         blink.isShut(100, 30, 0.5);
         Test.assertEqual(blink.isShut(101, 3, 0.5), false);
-        Test.assertEqualMessage(blink.isShut(104, 3, 0.5), true, "not at 130");
-        Test.assertEqualMessage(blink.isShut(107, 0, 0.5), false, "off");
+        Test.assertEqualMessage(blink.isShut(103, 3, 0.5), true, "not at 116");
+        Test.assertEqualMessage(blink.isShut(106, 0, 0.5), false, "off");
         return true;
     }
 
