@@ -1,0 +1,333 @@
+# Catpaw Time. Design
+
+Status: Design exploration; no code yet  
+Version: 0.1  
+Date: 2026-12-10  
+Owner: Wacek  
+Platform: Garmin Connect IQ watch face, Monkey C  
+Repository: https://github.com/wkusnierczyk/garmin-catpaw-time
+
+"Catpaw Time" is a working title. This document records what has been decided, what is proposed, and what is open. Proposed values are marked as such; everything else is a decision. The design was worked out on an interactive canvas of mockups (§13); the files in `design/canvas/` are its source and hold the reference arithmetic for everything below.
+
+## Contents
+
+1. [Overview](#1-overview)
+2. [Target device](#2-target-device)
+3. [Seconds trail](#3-seconds-trail)
+4. [Hour and minute paws](#4-hour-and-minute-paws)
+5. [Night eyes](#5-night-eyes)
+6. [Blinking](#6-blinking)
+7. [Wandering variant](#7-wandering-variant)
+8. [Variants explored and set aside](#8-variants-explored-and-set-aside)
+9. [Drawing on the watch](#9-drawing-on-the-watch)
+10. [Always-on mode](#10-always-on-mode)
+11. [User settings](#11-user-settings)
+12. [Open questions](#12-open-questions)
+13. [Mockups](#13-mockups)
+14. [Decisions and rationale](#14-decisions-and-rationale)
+
+## 1. Overview
+
+A cat-themed round face with no digits. On a black ground:
+
+- **Seconds** are a trail of small cat paw prints walking clockwise around the rim, one print per second, fading behind the newest one (§3).
+- **Hours and minutes** are two larger, coloured paws placed on the same trail like the hands of an analog watch: the hour paw just inside the trail, the minute paw just outside it (§4).
+- **Two cat eyes** sit in the centre, shaped after a black cat's eyes in the dark (§5). They blink when the minute or hour changes, and now and then at random (§6).
+- A small dim nose sits between and below the eyes.
+
+The current direction is the canvas's variant **F** ("Night eyes") with the time shown **On trail**. Variant **G** ("Wandering paws") is a sibling where the seconds roam the face instead of circling the rim (§7).
+
+## 2. Target device
+
+| Device | Display | Notes |
+|:--|:--|:--|
+| epix 2 Pro 47 mm | AMOLED, round, 416 × 416 px | the owner's watch; all mockup coordinates are in its pixels, centre (208, 208) |
+
+At about 33 mm across, the screen has roughly 12.6 px per mm. Other devices and the display-type policy are to be settled per the playbook's new-face runbook. All sizes below should be expressed as fractions of the screen side when the build starts, so the layout carries over.
+
+## 3. Seconds trail
+
+### 3.1 Geometry
+
+- 60 slots, one per second, at 6° steps, slot 0 at 12 o'clock, clockwise.
+- Track radius R = 180 px. The prints alternate across the track like a walking gait: even slots at R + 5, odd slots at R − 5.
+- Each print points along the direction of travel (toes clockwise): rotation = slot × 6° + 90°, then splayed outward by 10° (−10° on the outer foot, +10° on the inner).
+- Print size 16 px. The print is drawn from a 24-unit path: a main pad and four toe beans (see `design/canvas/Main.dc.html`).
+- Optional 5-second ticks: 12 dots at radius 201 px, 3 px, the 12 o'clock dot 5 px, colour `#4A4540`.
+
+### 3.2 Fade and length
+
+- The trail has a length of N seconds, a user setting: 15, 30, 45 or 60.
+- The newest print (the "leader") is fully opaque. A print of age a (in seconds) has opacity `max(0, 1 − a / (N − 1))`, so the oldest print is fully invisible.
+- The trail never resets. At :00 the leader steps onto the slot of the invisible oldest print, so the ring rotates continuously. A 60-second trail starts full, as if the cat had been walking all along.
+- The leader may have its own colour (accent). The canvas's current pick makes it the same cream as the trail (`#E9DCCB`).
+
+### 3.3 Notes
+
+- The faint end of the trail (below about 15 % opacity) will likely disappear on AMOLED in daylight; the trail may read as shorter than N. Accepted for now.
+- The mockups animate a small "pop" of the newest print. A watch face cannot animate that at 1 redraw per second; drop it on the watch.
+
+## 4. Hour and minute paws
+
+### 4.1 Position
+
+- **Minute paw:** slot = minute (0 to 59).
+- **Hour paw:** moves like an analog hour hand, one slot every 12 minutes: `slot = (hour mod 12) × 5 + floor(minute / 12)`.
+- Both keep the gait rotation of their slot (§3.1), so they read as part of the walk.
+- **Permanent radial offset, like the hands of an analog watch:** the hour paw always sits at R − 9, the minute paw always at R + 9. The hour is the shorter hand. They therefore never fully cover each other when they meet.
+- The trail print that would fall on the hour or minute slot is not drawn.
+
+### 4.2 Size, order, colour
+
+- Both are 1.5 × the second print (24 px).
+- Drawing order, back to front: trail, leader, hour paw, minute paw. The minute paw steps over the hour paw.
+- Colours are user settings and still being chosen. Current picks on the canvas: hour `#FE0101`, minute `#FF8F5F`. Advice: pick colours that differ in lightness, not only in hue, so they stay distinct in sunlight and for colour-blind eyes. Position (in or out) now also tells them apart.
+
+### 4.3 Alternative. Inner ring
+
+Kept on the canvas as the `Inner ring` setting, not the current direction:
+
+- The seconds trail moves out to R = 186; the 5-second ticks are hidden (the trail sits where they were).
+- The hour and minute paws sit on their own ring at radius 162, without the gait offset: hour 1.25 ×, minute 0.9 ×, minute drawn over hour.
+- With large eyes, the hour paw can nearly touch the outer eye corners at 3 and 9 o'clock.
+
+## 5. Night eyes
+
+### 5.1 Shape
+
+Traced from a photo of a black cat's eyes at night. Each eye is asymmetric in both directions:
+
+- **Top and bottom:** the upper lid is a flatter line sloping down toward the nose; the lower lid is a fuller, rounder curve.
+- **Inner and outer:** the inner corner (by the nose) is lower and pointed; the outer corner is higher and rounded.
+
+The right eye's outline, in a 120 × 80 box centred on (0, 0), inner corner to the left:
+
+```
+M-54 14 C-34 -12 10 -34 38 -31 C48 -30 55 -22 54 -12 C54 18 24 36 -2 34 C-24 32 -42 24 -54 14 Z
+```
+
+The left eye is its exact horizontal mirror. A 2.5 px black outline is drawn along the edge.
+
+### 5.2 Placement (settings, current picks)
+
+| Setting | Range | Default in mockup | Current pick |
+|:--|:--|:--|:--|
+| size (scale) | 0.80 to 1.25 | 1.00 | 1.05 |
+| gap (centre to centre) | 150 to 230 px | 184 | 182 |
+| eye height (centre y) | 160 to 240 px | 196 | 194 |
+| tilt (extra, per eye, mirrored) | −12° to 12° | 0° | −3° |
+
+At size 1.00 the eye is about 108 px wide. These are design levers, probably fixed in the build rather than exposed as watch settings (§12).
+
+### 5.3 Openness
+
+How open the eye is, as a vertical scale of the eye outline used both as the clip and the outline. The iris and pupil are not scaled, so a sleepy eye looks covered by lids, not squashed.
+
+| Value | Scale |
+|:--|:--|
+| Sleepy | 0.50 |
+| Relaxed | 0.72 |
+| Alert | 1.00 |
+| Wide (current pick) | 1.15 |
+
+### 5.4 Pupil
+
+A vertical slit with its top under the upper lid, centred at x = −2, from y = −38 down. Width w per setting:
+
+| Value | Shape |
+|:--|:--|
+| Slit | lens, w = 2.5 |
+| Narrow | lens, w = 5 |
+| Medium (current pick) | lens, w = 9 |
+| Wide | round, radius 28, centre (−2, −3): a scared cat's dilated pupil |
+
+The lens path for width w (from the mockup):
+
+```
+M-2 -38 C(-2+w) -24 (-2+1.2w) (-8+0.3w) -2 (6+0.6w) C(-2-1.2w) (-8+0.3w) (-2-w) -24 -2 -38 Z
+```
+
+### 5.5 Iris
+
+- Radial gradient centred at (−2, −8), radius 62, three stops (0, 0.5, 1):
+  - Amber `#FFE27A`, `#F5B42E`, `#B8650F`
+  - Green (current pick) `#EEF7A6`, `#A9CF3E`, `#4E7A12`
+  - Blue `#DDF3FF`, `#8EC9E8`, `#2F6E96`
+- 36 faint radial fibres alternating light (`#FFF6C4`, 22 %) and dark (`#6E3A08`, 20 %).
+- A shadow from the upper lid: black, 62 % at the top fading to 0 at y = 6.
+- **No white highlights** (removed on request).
+
+### 5.6 Nose
+
+A small rounded triangle, 22 × 14 px, colour `#4A3A36`, centred under the eyes at about 42 px below the eye line. Can be switched off.
+
+## 6. Blinking
+
+### 6.1 What blinks
+
+- **Minute change:** the right eye (the minutes side) closes for two seconds, :00 and :01.
+- **Hour change:** both eyes close for two seconds.
+- **Casual blinks:** both eyes, fully closed for exactly one second, at random intervals.
+
+### 6.2 Parameters
+
+| Setting | Values | Default |
+|:--|:--|:--|
+| Lap blink depth | Half (lid at 50 %), Full (lid nearly shut, 6 % left), Off | Half |
+| Casual blink interval | Off, 3, 6, 10, 20, 30 s; each gap jittered by ±40 % | 10 s |
+
+### 6.3 Watch-accurate timing
+
+The watch redraws at most once per second in high power, so a blink is whole frames with no in-between states. The mockups now show exactly that: a casual blink is one closed frame starting on the next second tick; a lap blink is two frames.
+
+Observations from the mockup: a fully closed eye held for a whole second reads as abrupt, closer to a wink or a glitch than a blink. A half-closed casual blink may read better (a sleepy cat). Open (§12).
+
+Possible addition, proposed: one blink when the wrist is raised (the face's wake event), so the eyes react to being looked at.
+
+### 6.4 Parked. Pre-rendered blink animation
+
+A real quick blink would need a short pre-rendered animation played by the platform rather than frame-by-frame drawing. Parked as a future option; its spec is to be written later. Whether the epix 2 Pro supports animations on a watch face, and the battery cost, are unverified.
+
+## 7. Wandering variant
+
+Canvas variant G. The seconds trail leaves the rim and roams the face; hour and minute paws stay on the rim as in §4.
+
+### 7.1 Walk
+
+A correlated random walk, one step per second:
+
+```
+turn    = keep × turn + (1 − keep) × gauss() × sigma × 3
+heading = heading + turn                        (heading 0 = up, clockwise positive)
+```
+
+The heading changes through a slowly varying turn rate, so the cat walks in curves and loops instead of jittering. Step length 19 px. Feet alternate ±5 px across the path, each print rotated along the heading and splayed ±10°.
+
+| Temperament | sigma | keep | Character |
+|:--|:--|:--|:--|
+| Calm | 0.10 | 0.85 | long straight runs; tends to reach the edge and follow it |
+| Curious (default) | 0.18 | 0.75 | curves and occasional changes of mind |
+| Playful | 0.30 | 0.65 | tight curls near the middle |
+
+### 7.2 Staying on the face
+
+Beyond SOFT = 105 px from the centre the walk steers back toward it:
+
+```
+k       = min(0.7, (dist − SOFT) / (HARD − SOFT) × 0.5)       HARD = 135 px
+heading = heading + k × (angle to centre − heading)            (difference wrapped to ±π)
+turn    = turn × 0.5
+```
+
+In simulation over 20 000 steps the walk stays within about 128 px (Calm) to 140 px (Playful) of the centre, clear of the hour and minute paws.
+
+### 7.3 Other rules
+
+- The prints pass under the eyes (drawn behind them), as if the cat walked behind.
+- The trail fades as in §3.2. A 15 s trail is short here; 30 or 45 s shows the curves better.
+- The walk state (position, heading, turn rate, last N steps) lives in memory. After the watch has been idle, either fast-forward the missed steps or start a fresh walk; neither is noticeable.
+
+## 8. Variants explored and set aside
+
+All are still on the canvas.
+
+| Variant | What it showed | Status |
+|:--|:--|:--|
+| A. Full lap trail | §3 trail with large centred digits HH:MM (Fredoka) and the date | trail kept; digits replaced by paws |
+| B. Walking cat | the same face with a 15 s trail | merged into A as the trail-length setting |
+| C. Always-on | dimmed digits and one paw marking the minute | skipped for now (§10) |
+| D. Paw cutout time | two large paw prints in the centre, hours and minutes in black on their main pads | set aside for the eyes |
+| E. Cat eyes time | two almond eyes with hours and minutes in black inside them | superseded by F's eye shape |
+| F, time at the mouth | digits below the nose, where the mouth would be | dropped in favour of paws on the trail |
+
+## 9. Drawing on the watch
+
+Proposed, to be checked against `reference/performance.md` and `reference/graphics.md` in the playbook.
+
+- **Trail:** every print dims a little each second, so the whole visible trail is redrawn every second: N draws (15 to 60). If that is slow, quantise the fade into a handful of brightness levels with pre-coloured, pre-rotated paw bitmaps, so each draw is a plain bitmap copy.
+- **Rotations:** 60 slot rotations × 2 feet. Pre-render the rotated prints (or a small set of angles) rather than rotating at draw time.
+- **Eyes:** the gradient, fibres and lid shadow are best as pre-rendered bitmaps per eye. Each openness and each blink state (open, half, closed) needs its own bitmap; the mockup's vertical squash does not carry over. The left eye can be the right one mirrored at build time.
+- **Hour and minute paws:** two bitmaps, redrawn every second as part of the scene.
+- **Wandering:** one step per second fits the redraw rate exactly.
+
+## 10. Always-on mode
+
+Not designed. Skipped by the owner for now. Constraints to respect when it is:
+
+- Redraw once a minute: no seconds trail, no blinks.
+- AMOLED always-on limits: a small share of pixels lit (about 10 %) and no pixel lit for too long (burn-in). The eyes' large lit areas will not pass as they are.
+- Canvas variant C is an early sketch (dim digits, one paw at the minute); it predates the digit-free direction.
+
+## 11. User settings
+
+Proposed watch settings for the current direction (F, On trail). Values as in the mockup.
+
+| Setting | Values | Default |
+|:--|:--|:--|
+| Trail length | 15, 30, 45, 60 s | proposed 60 s (current pick 15 s) |
+| Time marks | On trail, Inner ring | On trail |
+| Hour colour | palette | to be chosen |
+| Minute colour | palette | to be chosen |
+| Trail colour | palette | `#E9DCCB` |
+| Leader colour | palette | same as trail |
+| Iris colour | Amber, Green, Blue | Green |
+| Eye openness | Sleepy, Relaxed, Alert, Wide | Wide |
+| Pupil | Slit, Narrow, Medium, Wide | Medium |
+| Lap blink | Half, Full, Off | Half |
+| Casual blink | Off, 3, 6, 10, 20, 30 s | 10 s |
+| 5-second ticks | on, off | on |
+| Nose | on, off | on |
+| Seconds style | Rim, Wandering (temperament) | Rim; open whether G ships as a setting |
+
+Lite and Premium split: to be decided (playbook, `premium.md`).
+
+## 12. Open questions
+
+| Item | Status | Notes |
+|:--|:--|:--|
+| Hour and minute colours | Open, owner choosing | §4.2: differ in lightness |
+| Casual blink depth | Open | full shut for 1 s reads abrupt; half may be better |
+| Blink on wrist raise | Proposed | §6.3 |
+| Pre-rendered blink animation | Parked | §6.4; spec later |
+| Wandering as a setting or a separate face | Open | §7 |
+| Eye placement as settings or fixed | Proposed fixed | §5.2 |
+| Date | Open | off in the current picks; no place reserved |
+| Always-on face | Open | §10 |
+| Other devices and display policy | For the build | playbook `new-face.md` step 0 |
+| Faint trail end in daylight | Accepted for now | §3.3 |
+
+## 13. Mockups
+
+- **Canvas:** the Claude design canvas "Cat Paw Watch Face" (private to the owner): https://claude.ai/artifact/6tD3WFB9RMRPH6eqrRsmRU. Each artboard has a Tweaks panel with every setting in this document, a clock section (start at a typed time, pause, speed 1 to 60 ×) and blinking controls.
+- **Source:** `design/canvas/`, one `.dc.html` file per artboard plus `canvas.json`, the canvas index. They render only inside the canvas (they load its `support.js` runtime), but each file's `renderVals()` is plain JavaScript and is the reference for the arithmetic: `Glow.dc.html` for F, `Wander.dc.html` for G, `Main.dc.html` for the trail alone.
+
+| Canvas artboard | File |
+|:--|:--|
+| A. Full lap trail | `Main.dc.html` |
+| B. Walking cat | `Walking.dc.html` |
+| C. Always-on mode | `AlwaysOn.dc.html` |
+| D. Paw cutout time | `Paws.dc.html` |
+| E. Cat eyes time | `Eyes.dc.html` |
+| F. Night eyes | `Glow.dc.html` |
+| G. Wandering paws | `Wander.dc.html` |
+
+Per the playbook (`reference/mocks.md`), the next mock should be a standalone HTML page in the default layout, with every combination drawn statically.
+
+## 14. Decisions and rationale
+
+| Decision | Reason |
+|:--|:--|
+| Seconds as a paw-print trail around the rim | the concept |
+| Trail never resets; the leader steps onto the invisible oldest print | no jump at :00; the walk looks continuous |
+| Trail fades linearly to zero over its length | the tail ends cleanly; no visible stub |
+| One trail-length setting replaces "full lap" and "walking" | they were the same design with different fade lengths |
+| No digits; hours and minutes as coloured paws on the trail | keeps the face a picture rather than a clock with decoration |
+| Hour paw moves one slot per 12 minutes | reads like an analog hour hand |
+| Hour paw always inside the trail, minute paw always outside | like analog hands (hour shorter); they never fully cover each other |
+| Hour and minute paws drawn in front of the trail, minute over hour | the time stays readable; the smaller-hand rule from the inner-ring layout carried over |
+| Eyes shaped after a real cat's eyes, mirrored, asymmetric | more cat-like than symmetric almonds |
+| No highlights in the eyes | owner's choice |
+| Wide pupil is round and large | a scared cat's dilated pupil |
+| Minute change blinks the right eye, hour change both | ties the eyes to the time |
+| Blinks shown as whole one-second frames in the mockups | that is what the watch can draw |
+| Always-on mode deferred | focus on the awake face first |

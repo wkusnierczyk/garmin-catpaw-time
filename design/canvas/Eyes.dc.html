@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat Paw, cat eyes time</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;display=swap">
+<style>
+html,body{margin:0;overflow:hidden;background:#000000}
+</style>
+</helmet>
+<div style="width: 416px; height: 416px; position: relative; border-radius: 50%; overflow: hidden; background: #000000; font-family: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="12">
+<div style="position: absolute; left: {{t.left}}px; top: {{t.top}}px; width: {{t.size}}px; height: {{t.size}}px; border-radius: 50%; background: #4A4540"></div>
+</sc-for>
+<sc-for list="{{paws}}" as="p" hint-placeholder-count="20">
+<div style="position: absolute; left: {{p.left}}px; top: {{p.top}}px; width: 16px; height: 16px; opacity: {{p.op}}; transform: rotate({{p.rot}}deg) scale({{p.scale}})">
+<svg width="16" height="16" viewBox="0 0 24 24" style="display: block">
+<g fill="{{p.color}}">
+<path d="M12 12.5c-3.2 0-6.2 3.1-6.2 5.9 0 1.9 1.4 2.9 3.2 2.9 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.8 0 3.2-1 3.2-2.9 0-2.8-3-5.9-6.2-5.9z"></path>
+<ellipse cx="4.6" cy="10.2" rx="2.1" ry="2.7" transform="rotate(-20 4.6 10.2)"></ellipse>
+<ellipse cx="8.9" cy="5.4" rx="2.2" ry="2.9" transform="rotate(-8 8.9 5.4)"></ellipse>
+<ellipse cx="15.1" cy="5.4" rx="2.2" ry="2.9" transform="rotate(8 15.1 5.4)"></ellipse>
+<ellipse cx="19.4" cy="10.2" rx="2.1" ry="2.7" transform="rotate(20 19.4 10.2)"></ellipse>
+</g>
+</svg>
+</div>
+</sc-for>
+<div style="position: absolute; left: {{leftEye.left}}px; top: {{leftEye.top}}px; width: 150px; height: 96px; transform-origin: 75px 48px; transform: rotate({{leftEye.rot}}deg) scaleY({{leftLid}})">
+<svg width="150" height="96" viewBox="-75 -48 150 96" style="display: block">
+<path d="M-70 0Q0 -88 70 0Q0 88 -70 0Z" fill="{{irisColor}}"></path>
+<sc-if value="{{showSlit}}" hint-placeholder-val="{{ true }}">
+<ellipse cx="0" cy="0" rx="9" ry="40" fill="#000000" fill-opacity="0.28"></ellipse>
+</sc-if>
+<circle cx="44" cy="-17" r="4.5" fill="#FFFFFF" fill-opacity="0.85"></circle>
+</svg>
+<div style="position: absolute; left: 0; top: 0; width: 150px; height: 96px; display: flex; align-items: center; justify-content: center; font-size: {{digitSize}}px; line-height: 1; font-weight: 600; color: #000000">{{hh}}</div>
+</div>
+<div style="position: absolute; left: {{rightEye.left}}px; top: {{rightEye.top}}px; width: 150px; height: 96px; transform-origin: 75px 48px; transform: rotate({{rightEye.rot}}deg) scaleY({{rightLid}})">
+<svg width="150" height="96" viewBox="-75 -48 150 96" style="display: block">
+<path d="M-70 0Q0 -88 70 0Q0 88 -70 0Z" fill="{{irisColor}}"></path>
+<sc-if value="{{showSlit}}" hint-placeholder-val="{{ true }}">
+<ellipse cx="0" cy="0" rx="9" ry="40" fill="#000000" fill-opacity="0.28"></ellipse>
+</sc-if>
+<circle cx="44" cy="-17" r="4.5" fill="#FFFFFF" fill-opacity="0.85"></circle>
+</svg>
+<div style="position: absolute; left: 0; top: 0; width: 150px; height: 96px; display: flex; align-items: center; justify-content: center; font-size: {{digitSize}}px; line-height: 1; font-weight: 600; color: #000000">{{mm}}</div>
+</div>
+<sc-if value="{{showDate}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; top: 104px; width: 416px; text-align: center; font-size: 17px; letter-spacing: 3px; color: #8C8278; font-weight: 500">{{date}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startAt":{"editor":"text","default":"","section":"Clock"},"running":{"editor":"boolean","default":true,"section":"Clock"},"speed":{"editor":"enum","options":["1","5","10","60"],"default":"1","section":"Clock"},"casualBlink":{"editor":"enum","options":["Off","3s","6s","10s","20s","30s"],"default":"10s","section":"Blinking"},"lapBlink":{"editor":"enum","options":["Half","Full","Off"],"default":"Half","section":"Blinking"},"trail":{"editor":"enum","options":["15s","30s","45s","60s"],"default":"60s"},"irisColor":{"editor":"color","default":"#B8D65A","options":["#F2B53A","#B8D65A","#8EC9E8","#E9DCCB"]},"pawColor":{"editor":"color","default":"#E9DCCB","options":["#E9DCCB","#F4B6C2","#9FD3E6"]},"accent":{"editor":"color","default":"#FF9E6B","options":["#FF9E6B","#F47FA0","#7FD6C2"]},"slant":{"editor":"range","min":0,"max":20,"step":1,"unit":"°","default":7},"digitSize":{"editor":"range","min":44,"max":68,"step":1,"unit":"px","default":59},"showSlit":{"editor":"boolean","default":false},"h24":{"editor":"boolean","default":true},"showTicks":{"editor":"boolean","default":true},"showDate":{"editor":"boolean","default":true},"$preview":{"width":416,"height":416}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.iv = setInterval(() => this.setState({ n: Date.now() }), 40);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+
+  // "HH:MM" or "HH:MM:SS" -> today at that time (ms); empty or invalid -> null (= now).
+  parseStart(txt) {
+    const m = /^\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*$/.exec(txt || '');
+    if (!m) return null;
+    const h = +m[1], mi = +m[2], s = m[3] ? +m[3] : 0;
+    if (h > 23 || mi > 59 || s > 59) return null;
+    const d = new Date();
+    d.setHours(h, mi, s, 0);
+    return d.getTime();
+  }
+
+  // Simulated clock: base time + elapsed real time * speed, frozen while paused.
+  // Re-anchors whenever the start time, run state or speed changes, so nothing jumps.
+  syncClock(real) {
+    const p = {
+      startAt: String(this.props.startAt ?? '').trim(),
+      running: this.props.running ?? true,
+      speed: Number(this.props.speed ?? '1') || 1
+    };
+    const c = this.clk;
+    if (!c) {
+      this.clk = { base: this.parseStart(p.startAt) ?? real, anchor: real, ...p };
+    } else {
+      const cur = c.base + (c.running ? (real - c.anchor) * c.speed : 0);
+      if (p.startAt !== c.startAt) {
+        this.clk = { base: this.parseStart(p.startAt) ?? real, anchor: real, ...p };
+      } else if (p.running !== c.running || p.speed !== c.speed) {
+        this.clk = { base: cur, anchor: real, ...p };
+      }
+    }
+    const k = this.clk;
+    return k.base + (k.running ? (real - k.anchor) * k.speed : 0);
+  }
+
+  // Casual blinks run on real time with a jittered interval, both eyes, quick and full.
+  casualLid(real, sim) {
+    const opt = this.props.casualBlink ?? '10s';
+    if (opt === 'Off') { this.nb = null; return 1; }
+    const every = parseInt(opt, 10) * 1000;
+    if (this.cbEvery !== every || this.nb == null) {
+      this.cbEvery = every;
+      this.nb = real + every * (0.6 + 0.8 * Math.random());
+    }
+    // Watch-accurate: the face redraws once per displayed second, so a blink is
+    // one whole frame with the eyes closed, starting on the next tick.
+    if (real >= this.nb) {
+      this.cbSec = Math.floor(sim / 1000) + 1;
+      this.nb = real + every * (0.6 + 0.8 * Math.random());
+    }
+    return Math.floor(sim / 1000) === this.cbSec ? 0.06 : 1;
+  }
+
+  renderVals() {
+    const real = Date.now();
+    const sim = this.syncClock(real);
+    const speed = this.clk.speed;
+    const d = new Date(sim);
+    const h24 = this.props.h24 ?? true;
+    let h = d.getHours();
+    if (!h24) { h = h % 12; if (h === 0) h = 12; }
+    const hh = h24 ? String(h).padStart(2, '0') : String(h);
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const s = d.getSeconds();
+    const frac = ((sim % 1000) + 1000) % 1000 / 1000;
+    const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const pawColor = this.props.pawColor ?? '#E9DCCB';
+    const accent = this.props.accent ?? '#FF9E6B';
+    const N = parseInt(this.props.trail ?? '60s', 10) || 60;
+    const C = 208, R = 180, SIZE = 16;
+
+    const paws = [];
+    for (let age = N - 1; age >= 0; age--) {
+      const i = ((s - age) % 60 + 60) % 60;
+      const outer = i % 2 === 0;
+      const r = R + (outer ? 5 : -5);
+      const th = i * 6 * Math.PI / 180;
+      const x = C + r * Math.sin(th);
+      const y = C - r * Math.cos(th);
+      const newest = age === 0;
+      const scale = newest ? 1 + 0.35 * Math.max(0, 1 - frac * 4) : 1;
+      paws.push({
+        left: (x - SIZE / 2).toFixed(1),
+        top: (y - SIZE / 2).toFixed(1),
+        rot: (i * 6 + 90 + (outer ? -10 : 10)).toFixed(1),
+        scale: scale.toFixed(3),
+        op: newest ? '1' : Math.max(0, 1 - age / (N - 1)).toFixed(2),
+        color: newest ? accent : pawColor
+      });
+    }
+
+    const showTicks = this.props.showTicks ?? true;
+    const ticks = [];
+    if (showTicks) {
+      for (let q = 0; q < 12; q++) {
+        const th = q * 30 * Math.PI / 180;
+        const size = q === 0 ? 5 : 3;
+        const x = C + 201 * Math.sin(th);
+        const y = C - 201 * Math.cos(th);
+        ticks.push({ left: (x - size / 2).toFixed(1), top: (y - size / 2).toFixed(1), size: size });
+      }
+    }
+
+    // Lap blinks: ~1 s of real time. Minute rollover -> right (minutes) eye; hour -> both.
+    let leftLap = 1, rightLap = 1;
+    const lapOpt = this.props.lapBlink ?? 'Half';
+    if (lapOpt !== 'Off') {
+      const depth = lapOpt === 'Full' ? 0.94 : 0.5;
+      // Watch-accurate: held for two whole frames (seconds :00 and :01), no easing.
+      const dur = 2000;
+      const minPhase = ((sim % 60000) + 60000) % 60000;
+      const hourPhase = ((sim % 3600000) + 3600000) % 3600000;
+      if (minPhase < dur) rightLap = 1 - depth;
+      if (hourPhase < dur) { leftLap = 1 - depth; rightLap = leftLap; }
+    }
+    const casual = this.casualLid(real, sim);
+    const leftLid = Math.min(leftLap, casual);
+    const rightLid = Math.min(rightLap, casual);
+
+    const slant = Number(this.props.slant ?? 7);
+    const eyeY = 214;
+    const leftEye = { left: 132 - 75, top: eyeY - 48, rot: slant };
+    const rightEye = { left: 284 - 75, top: eyeY - 48, rot: -slant };
+
+    return {
+      hh, mm,
+      date: days[d.getDay()] + ' ' + d.getDate(),
+      paws, ticks, leftEye, rightEye,
+      leftLid: leftLid.toFixed(3),
+      rightLid: rightLid.toFixed(3),
+      digitSize: Number(this.props.digitSize ?? 59),
+      irisColor: this.props.irisColor ?? '#B8D65A',
+      showSlit: this.props.showSlit ?? false,
+      showDate: this.props.showDate ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

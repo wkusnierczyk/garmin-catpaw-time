@@ -1,0 +1,98 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AlwaysOn.dc.html": {
+      "h": 416,
+      "is_interactive": true,
+      "radius": 208,
+      "title": "C. Always-on mode",
+      "w": 416,
+      "x": 992,
+      "y": 0
+    },
+    "Eyes.dc.html": {
+      "h": 416,
+      "is_interactive": true,
+      "radius": 208,
+      "title": "E. Cat eyes time",
+      "w": 416,
+      "x": 496,
+      "y": 536
+    },
+    "Main.dc.html": {
+      "h": 416,
+      "is_interactive": true,
+      "radius": 208,
+      "title": "A. Full lap trail",
+      "w": 416,
+      "x": 0,
+      "y": 0
+    },
+    "Paws.dc.html": {
+      "h": 416,
+      "is_interactive": true,
+      "radius": 208,
+      "title": "D. Paw cutout time",
+      "w": 416,
+      "x": 0,
+      "y": 536
+    },
+    "Walking.dc.html": {
+      "h": 416,
+      "is_interactive": true,
+      "radius": 208,
+      "title": "B. Walking cat",
+      "w": 416,
+      "x": 496,
+      "y": 0
+    },
+    "Glow.dc.html": {
+      "x": 992,
+      "y": 536,
+      "w": 416,
+      "h": 416,
+      "title": "F. Night eyes (shape study)",
+      "is_interactive": true,
+      "radius": 208
+    },
+    "Wander.dc.html": {
+      "x": 0,
+      "y": 1072,
+      "w": 416,
+      "h": 416,
+      "title": "G. Wandering paws",
+      "is_interactive": true,
+      "radius": 208
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-09-30T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "heading": {
+      "kind": "title1",
+      "maxW": 1408,
+      "text": "Cat Paw · Epix 2 Pro 416 × 416",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Walking.dc.html",
+    "AlwaysOn.dc.html",
+    "Paws.dc.html",
+    "Eyes.dc.html",
+    "Glow.dc.html",
+    "Wander.dc.html"
+  ],
+  "pages": [],
+  "title": "Cat Paw Watch Face"
+}

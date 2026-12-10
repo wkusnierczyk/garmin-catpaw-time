@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat Paw, paw cutout time</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;display=swap">
+<style>
+html,body{margin:0;overflow:hidden;background:#000000}
+</style>
+</helmet>
+<div style="width: 416px; height: 416px; position: relative; border-radius: 50%; overflow: hidden; background: #000000; font-family: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="12">
+<div style="position: absolute; left: {{t.left}}px; top: {{t.top}}px; width: {{t.size}}px; height: {{t.size}}px; border-radius: 50%; background: #4A4540"></div>
+</sc-for>
+<sc-for list="{{paws}}" as="p" hint-placeholder-count="20">
+<div style="position: absolute; left: {{p.left}}px; top: {{p.top}}px; width: 16px; height: 16px; opacity: {{p.op}}; transform: rotate({{p.rot}}deg) scale({{p.scale}})">
+<svg width="16" height="16" viewBox="0 0 24 24" style="display: block">
+<g fill="{{p.color}}">
+<path d="M12 12.5c-3.2 0-6.2 3.1-6.2 5.9 0 1.9 1.4 2.9 3.2 2.9 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.8 0 3.2-1 3.2-2.9 0-2.8-3-5.9-6.2-5.9z"></path>
+<ellipse cx="4.6" cy="10.2" rx="2.1" ry="2.7" transform="rotate(-20 4.6 10.2)"></ellipse>
+<ellipse cx="8.9" cy="5.4" rx="2.2" ry="2.9" transform="rotate(-8 8.9 5.4)"></ellipse>
+<ellipse cx="15.1" cy="5.4" rx="2.2" ry="2.9" transform="rotate(8 15.1 5.4)"></ellipse>
+<ellipse cx="19.4" cy="10.2" rx="2.1" ry="2.7" transform="rotate(20 19.4 10.2)"></ellipse>
+</g>
+</svg>
+</div>
+</sc-for>
+<div style="position: absolute; left: {{left.left}}px; top: {{left.top}}px; width: 150px; height: 152px; transform-origin: 75px 104px; transform: rotate({{left.rot}}deg)">
+<svg width="150" height="152" viewBox="-75 -104 150 152" style="display: block">
+<g fill="{{bigPawColor}}">
+<path d="M0 -44C34 -44 60 -8 60 22C60 38 50 46 36 46C24 46 16 40 0 40C-16 40 -24 46 -36 46C-50 46 -60 38 -60 22C-60 -8 -34 -44 0 -44Z"></path>
+<ellipse cx="-54" cy="-50" rx="15" ry="20" transform="rotate(-28 -54 -50)"></ellipse>
+<ellipse cx="-20" cy="-80" rx="16" ry="21" transform="rotate(-9 -20 -80)"></ellipse>
+<ellipse cx="20" cy="-80" rx="16" ry="21" transform="rotate(9 20 -80)"></ellipse>
+<ellipse cx="54" cy="-50" rx="15" ry="20" transform="rotate(28 54 -50)"></ellipse>
+</g>
+</svg>
+<div style="position: absolute; left: 0; top: 74px; width: 150px; height: 80px; display: flex; align-items: center; justify-content: center; font-size: {{digitSize}}px; line-height: 1; font-weight: 600; color: #000000">{{hh}}</div>
+</div>
+<div style="position: absolute; left: {{right.left}}px; top: {{right.top}}px; width: 150px; height: 152px; transform-origin: 75px 104px; transform: rotate({{right.rot}}deg)">
+<svg width="150" height="152" viewBox="-75 -104 150 152" style="display: block">
+<g fill="{{bigPawColor}}">
+<path d="M0 -44C34 -44 60 -8 60 22C60 38 50 46 36 46C24 46 16 40 0 40C-16 40 -24 46 -36 46C-50 46 -60 38 -60 22C-60 -8 -34 -44 0 -44Z"></path>
+<ellipse cx="-54" cy="-50" rx="15" ry="20" transform="rotate(-28 -54 -50)"></ellipse>
+<ellipse cx="-20" cy="-80" rx="16" ry="21" transform="rotate(-9 -20 -80)"></ellipse>
+<ellipse cx="20" cy="-80" rx="16" ry="21" transform="rotate(9 20 -80)"></ellipse>
+<ellipse cx="54" cy="-50" rx="15" ry="20" transform="rotate(28 54 -50)"></ellipse>
+</g>
+</svg>
+<div style="position: absolute; left: 0; top: 74px; width: 150px; height: 80px; display: flex; align-items: center; justify-content: center; font-size: {{digitSize}}px; line-height: 1; font-weight: 600; color: #000000">{{mm}}</div>
+</div>
+<sc-if value="{{showDate}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; top: 78px; width: 416px; text-align: center; font-size: 17px; letter-spacing: 3px; color: #8C8278; font-weight: 500">{{date}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;trail&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;15s&quot;,&quot;30s&quot;,&quot;45s&quot;,&quot;60s&quot;],&quot;default&quot;:&quot;15s&quot;},&quot;bigPawColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#F2E8DC&quot;,&quot;options&quot;:[&quot;#F2E8DC&quot;,&quot;#F4B6C2&quot;,&quot;#FFB783&quot;]},&quot;pawColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E9DCCB&quot;,&quot;options&quot;:[&quot;#E9DCCB&quot;,&quot;#F4B6C2&quot;,&quot;#9FD3E6&quot;]},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FF9E6B&quot;,&quot;options&quot;:[&quot;#FF9E6B&quot;,&quot;#F47FA0&quot;,&quot;#7FD6C2&quot;]},&quot;stagger&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:30,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:30},&quot;splay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:20,&quot;step&quot;:1,&quot;unit&quot;:&quot;°&quot;,&quot;default&quot;:17},&quot;digitSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:48,&quot;max&quot;:76,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:69},&quot;speed&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1&quot;,&quot;5&quot;,&quot;10&quot;],&quot;default&quot;:&quot;1&quot;},&quot;h24&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;showTicks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;showDate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;$preview&quot;:{&quot;width&quot;:416,&quot;height&quot;:416}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.t0 = Date.now();
+    this.iv = setInterval(() => this.setState({ n: Date.now() }), 50);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const speed = Number(this.props.speed ?? '1') || 1;
+    const real = Date.now();
+    const sim = this.t0 ? this.t0 + (real - this.t0) * speed : real;
+    const d = new Date(sim);
+    const h24 = this.props.h24 ?? true;
+    let h = d.getHours();
+    if (!h24) { h = h % 12; if (h === 0) h = 12; }
+    const hh = h24 ? String(h).padStart(2, '0') : String(h);
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const s = d.getSeconds();
+    const frac = (sim % 1000) / 1000;
+    const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const pawColor = this.props.pawColor ?? '#E9DCCB';
+    const accent = this.props.accent ?? '#FF9E6B';
+    const N = parseInt(this.props.trail ?? '60s', 10) || 60;
+    const C = 208, R = 180, SIZE = 16;
+
+    const makePaw = (i, age, fadeOp) => {
+      const outer = i % 2 === 0;
+      const r = R + (outer ? 5 : -5);
+      const th = i * 6 * Math.PI / 180;
+      const x = C + r * Math.sin(th);
+      const y = C - r * Math.cos(th);
+      const newest = age === 0;
+      const scale = newest ? 1 + 0.35 * Math.max(0, 1 - frac * 4) : 1;
+      return {
+        left: (x - SIZE / 2).toFixed(1),
+        top: (y - SIZE / 2).toFixed(1),
+        rot: (i * 6 + 90 + (outer ? -10 : 10)).toFixed(1),
+        scale: scale.toFixed(3),
+        op: newest ? '1' : fadeOp.toFixed(2),
+        color: newest ? accent : pawColor
+      };
+    };
+    const paws = [];
+    for (let age = N - 1; age >= 0; age--) {
+      const i = ((s - age) % 60 + 60) % 60;
+      paws.push(makePaw(i, age, Math.max(0, 1 - age / (N - 1))));
+    }
+
+    const showTicks = this.props.showTicks ?? true;
+    const ticks = [];
+    if (showTicks) {
+      for (let q = 0; q < 12; q++) {
+        const th = q * 30 * Math.PI / 180;
+        const size = q === 0 ? 5 : 3;
+        const x = C + 201 * Math.sin(th);
+        const y = C - 201 * Math.cos(th);
+        ticks.push({ left: (x - size / 2).toFixed(1), top: (y - size / 2).toFixed(1), size: size });
+      }
+    }
+
+    const stagger = Number(this.props.stagger ?? 16);
+    const splay = Number(this.props.splay ?? 8);
+    const baseY = 234;
+    const left = { left: 134 - 75, top: baseY - stagger - 104, rot: -splay };
+    const right = { left: 282 - 75, top: baseY + stagger - 104, rot: splay };
+
+    return {
+      hh, mm,
+      date: days[d.getDay()] + ' ' + d.getDate(),
+      paws, ticks, left, right,
+      digitSize: Number(this.props.digitSize ?? 62),
+      bigPawColor: this.props.bigPawColor ?? '#F2E8DC',
+      showDate: this.props.showDate ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

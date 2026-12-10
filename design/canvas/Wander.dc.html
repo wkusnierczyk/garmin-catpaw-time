@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat Paw, wandering paws</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;display=swap">
+<style>
+html,body{margin:0;overflow:hidden;background:#000000}
+</style>
+</helmet>
+<div style="width: 416px; height: 416px; position: relative; border-radius: 50%; overflow: hidden; background: #000000; font-family: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="12">
+<div style="position: absolute; left: {{t.left}}px; top: {{t.top}}px; width: {{t.size}}px; height: {{t.size}}px; border-radius: 50%; background: #4A4540"></div>
+</sc-for>
+<sc-for list="{{paws}}" as="p" hint-placeholder-count="20">
+<div style="position: absolute; left: {{p.left}}px; top: {{p.top}}px; width: 16px; height: 16px; opacity: {{p.op}}; transform: rotate({{p.rot}}deg) scale({{p.scale}})">
+<svg width="16" height="16" viewBox="0 0 24 24" style="display: block">
+<g fill="{{p.color}}">
+<path d="M12 12.5c-3.2 0-6.2 3.1-6.2 5.9 0 1.9 1.4 2.9 3.2 2.9 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.8 0 3.2-1 3.2-2.9 0-2.8-3-5.9-6.2-5.9z"></path>
+<ellipse cx="4.6" cy="10.2" rx="2.1" ry="2.7" transform="rotate(-20 4.6 10.2)"></ellipse>
+<ellipse cx="8.9" cy="5.4" rx="2.2" ry="2.9" transform="rotate(-8 8.9 5.4)"></ellipse>
+<ellipse cx="15.1" cy="5.4" rx="2.2" ry="2.9" transform="rotate(8 15.1 5.4)"></ellipse>
+<ellipse cx="19.4" cy="10.2" rx="2.1" ry="2.7" transform="rotate(20 19.4 10.2)"></ellipse>
+</g>
+</svg>
+</div>
+</sc-for>
+<div style="position: absolute; left: {{L.left}}px; top: {{L.top}}px; width: 120px; height: 80px; transform-origin: 60px 40px; transform: scaleX({{L.flip}}) rotate({{tilt}}deg) scale({{size}}) scaleY({{L.lid}})">
+<svg width="120" height="80" viewBox="-60 -40 120 80" style="display: block; overflow: visible">
+<defs>
+<clipPath id="eyeclip-l"><path d="M-54 14C-34 -12 10 -34 38 -31C48 -30 55 -22 54 -12C54 18 24 36 -2 34C-24 32 -42 24 -54 14Z" transform="scale(1 {{open}})"></path></clipPath>
+<radialGradient id="iris-l" cx="-2" cy="-8" r="62" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="{{iris.c1}}"></stop>
+<stop offset="0.5" stop-color="{{iris.c2}}"></stop>
+<stop offset="1" stop-color="{{iris.c3}}"></stop>
+</radialGradient>
+<linearGradient id="lid-l" x1="0" y1="-34" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#000000" stop-opacity="0.62"></stop>
+<stop offset="1" stop-color="#000000" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<g clip-path="url(#eyeclip-l)">
+<rect x="-60" y="-40" width="120" height="80" fill="url(#iris-l)"></rect>
+<line x1="7.0" y1="-7.6" x2="63.9" y2="-4.7" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="6.8" y1="-6.0" x2="62.3" y2="6.7" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="6.3" y1="-4.5" x2="58.8" y2="17.6" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="5.6" y1="-3.1" x2="53.4" y2="27.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="4.6" y1="-1.9" x2="46.4" y2="36.9" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="3.4" y1="-0.8" x2="37.8" y2="44.6" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="2.1" y1="0.0" x2="28.1" y2="50.7" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="0.7" y1="0.6" x2="17.4" y2="55.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-0.9" y1="0.9" x2="6.2" y2="57.5" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-2.4" y1="1.0" x2="-5.3" y2="57.9" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-4.0" y1="0.8" x2="-16.7" y2="56.3" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-5.5" y1="0.3" x2="-27.6" y2="52.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-6.9" y1="-0.4" x2="-37.8" y2="47.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-8.1" y1="-1.4" x2="-46.9" y2="40.4" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-9.2" y1="-2.6" x2="-54.6" y2="31.8" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-10.0" y1="-3.9" x2="-60.7" y2="22.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-10.6" y1="-5.3" x2="-65.1" y2="11.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-10.9" y1="-6.9" x2="-67.5" y2="0.2" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-11.0" y1="-8.4" x2="-67.9" y2="-11.3" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-10.8" y1="-10.0" x2="-66.3" y2="-22.7" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-10.3" y1="-11.5" x2="-62.8" y2="-33.6" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-9.6" y1="-12.9" x2="-57.4" y2="-43.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-8.6" y1="-14.1" x2="-50.4" y2="-52.9" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-7.4" y1="-15.2" x2="-41.8" y2="-60.6" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-6.1" y1="-16.0" x2="-32.1" y2="-66.7" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-4.7" y1="-16.6" x2="-21.4" y2="-71.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-3.1" y1="-16.9" x2="-10.2" y2="-73.5" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-1.6" y1="-17.0" x2="1.3" y2="-73.9" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="0.0" y1="-16.8" x2="12.7" y2="-72.3" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="1.5" y1="-16.3" x2="23.6" y2="-68.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="2.9" y1="-15.6" x2="33.8" y2="-63.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="4.1" y1="-14.6" x2="42.9" y2="-56.4" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="5.2" y1="-13.4" x2="50.6" y2="-47.8" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="6.0" y1="-12.1" x2="56.7" y2="-38.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="6.6" y1="-10.7" x2="61.1" y2="-27.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="6.9" y1="-9.1" x2="63.5" y2="-16.2" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<path d="{{pupilD}}" fill="#000000"></path>
+<rect x="-60" y="-40" width="120" height="80" fill="url(#lid-l)"></rect>
+</g>
+<path d="M-54 14C-34 -12 10 -34 38 -31C48 -30 55 -22 54 -12C54 18 24 36 -2 34C-24 32 -42 24 -54 14Z" transform="scale(1 {{open}})" fill="none" stroke="#000000" stroke-width="2.5"></path>
+</svg>
+</div>
+<div style="position: absolute; left: {{Rt.left}}px; top: {{Rt.top}}px; width: 120px; height: 80px; transform-origin: 60px 40px; transform: scaleX({{Rt.flip}}) rotate({{tilt}}deg) scale({{size}}) scaleY({{Rt.lid}})">
+<svg width="120" height="80" viewBox="-60 -40 120 80" style="display: block; overflow: visible">
+<defs>
+<clipPath id="eyeclip-r"><path d="M-54 14C-34 -12 10 -34 38 -31C48 -30 55 -22 54 -12C54 18 24 36 -2 34C-24 32 -42 24 -54 14Z" transform="scale(1 {{open}})"></path></clipPath>
+<radialGradient id="iris-r" cx="-2" cy="-8" r="62" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="{{iris.c1}}"></stop>
+<stop offset="0.5" stop-color="{{iris.c2}}"></stop>
+<stop offset="1" stop-color="{{iris.c3}}"></stop>
+</radialGradient>
+<linearGradient id="lid-r" x1="0" y1="-34" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#000000" stop-opacity="0.62"></stop>
+<stop offset="1" stop-color="#000000" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<g clip-path="url(#eyeclip-r)">
+<rect x="-60" y="-40" width="120" height="80" fill="url(#iris-r)"></rect>
+<line x1="7.0" y1="-7.6" x2="63.9" y2="-4.7" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="6.8" y1="-6.0" x2="62.3" y2="6.7" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="6.3" y1="-4.5" x2="58.8" y2="17.6" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="5.6" y1="-3.1" x2="53.4" y2="27.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="4.6" y1="-1.9" x2="46.4" y2="36.9" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="3.4" y1="-0.8" x2="37.8" y2="44.6" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="2.1" y1="0.0" x2="28.1" y2="50.7" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="0.7" y1="0.6" x2="17.4" y2="55.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-0.9" y1="0.9" x2="6.2" y2="57.5" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-2.4" y1="1.0" x2="-5.3" y2="57.9" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-4.0" y1="0.8" x2="-16.7" y2="56.3" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-5.5" y1="0.3" x2="-27.6" y2="52.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-6.9" y1="-0.4" x2="-37.8" y2="47.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-8.1" y1="-1.4" x2="-46.9" y2="40.4" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-9.2" y1="-2.6" x2="-54.6" y2="31.8" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-10.0" y1="-3.9" x2="-60.7" y2="22.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-10.6" y1="-5.3" x2="-65.1" y2="11.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-10.9" y1="-6.9" x2="-67.5" y2="0.2" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-11.0" y1="-8.4" x2="-67.9" y2="-11.3" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-10.8" y1="-10.0" x2="-66.3" y2="-22.7" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-10.3" y1="-11.5" x2="-62.8" y2="-33.6" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-9.6" y1="-12.9" x2="-57.4" y2="-43.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-8.6" y1="-14.1" x2="-50.4" y2="-52.9" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-7.4" y1="-15.2" x2="-41.8" y2="-60.6" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-6.1" y1="-16.0" x2="-32.1" y2="-66.7" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-4.7" y1="-16.6" x2="-21.4" y2="-71.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="-3.1" y1="-16.9" x2="-10.2" y2="-73.5" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="-1.6" y1="-17.0" x2="1.3" y2="-73.9" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="0.0" y1="-16.8" x2="12.7" y2="-72.3" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="1.5" y1="-16.3" x2="23.6" y2="-68.8" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="2.9" y1="-15.6" x2="33.8" y2="-63.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="4.1" y1="-14.6" x2="42.9" y2="-56.4" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="5.2" y1="-13.4" x2="50.6" y2="-47.8" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="6.0" y1="-12.1" x2="56.7" y2="-38.1" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<line x1="6.6" y1="-10.7" x2="61.1" y2="-27.4" stroke="#FFF6C4" stroke-opacity="0.22" stroke-width="0.9"></line>
+<line x1="6.9" y1="-9.1" x2="63.5" y2="-16.2" stroke="#6E3A08" stroke-opacity="0.20" stroke-width="0.9"></line>
+<path d="{{pupilD}}" fill="#000000"></path>
+<rect x="-60" y="-40" width="120" height="80" fill="url(#lid-r)"></rect>
+</g>
+<path d="M-54 14C-34 -12 10 -34 38 -31C48 -30 55 -22 54 -12C54 18 24 36 -2 34C-24 32 -42 24 -54 14Z" transform="scale(1 {{open}})" fill="none" stroke="#000000" stroke-width="2.5"></path>
+</svg>
+</div>
+<sc-if value="{{showNose}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: {{nose.left}}px; top: {{nose.top}}px; width: 28px; height: 20px">
+<svg width="28" height="20" viewBox="-14 -8 28 20" style="display: block">
+<path d="M-11 -5C-11 -8.5 11 -8.5 11 -5C11 0 3 7 0 7C-3 7 -11 0 -11 -5Z" fill="#4A3A36"></path>
+</svg>
+</div>
+</sc-if>
+<sc-if value="{{showDate}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; top: 104px; width: 416px; text-align: center; font-size: 17px; letter-spacing: 3px; color: #8C8278; font-weight: 500">{{date}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startAt&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;section&quot;:&quot;Clock&quot;},&quot;running&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Clock&quot;},&quot;speed&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1&quot;,&quot;5&quot;,&quot;10&quot;,&quot;60&quot;],&quot;default&quot;:&quot;1&quot;,&quot;section&quot;:&quot;Clock&quot;},&quot;casualBlink&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Off&quot;,&quot;3s&quot;,&quot;6s&quot;,&quot;10s&quot;,&quot;20s&quot;,&quot;30s&quot;],&quot;default&quot;:&quot;10s&quot;,&quot;section&quot;:&quot;Blinking&quot;},&quot;lapBlink&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Half&quot;,&quot;Full&quot;,&quot;Off&quot;],&quot;default&quot;:&quot;Half&quot;,&quot;section&quot;:&quot;Blinking&quot;},&quot;iris&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Amber&quot;,&quot;Green&quot;,&quot;Blue&quot;],&quot;default&quot;:&quot;Green&quot;,&quot;section&quot;:&quot;Eyes&quot;},&quot;size&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.8,&quot;max&quot;:1.25,&quot;step&quot;:0.05,&quot;default&quot;:1.05,&quot;section&quot;:&quot;Eyes&quot;},&quot;gap&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:150,&quot;max&quot;:230,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:182,&quot;section&quot;:&quot;Eyes&quot;},&quot;eyeY&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:160,&quot;max&quot;:240,&quot;step&quot;:2,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:194,&quot;section&quot;:&quot;Eyes&quot;},&quot;tilt&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-12,&quot;max&quot;:12,&quot;step&quot;:1,&quot;unit&quot;:&quot;°&quot;,&quot;default&quot;:-3,&quot;section&quot;:&quot;Eyes&quot;},&quot;open&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Sleepy&quot;,&quot;Relaxed&quot;,&quot;Alert&quot;,&quot;Wide&quot;],&quot;default&quot;:&quot;Wide&quot;,&quot;section&quot;:&quot;Eyes&quot;},&quot;pupil&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Slit&quot;,&quot;Narrow&quot;,&quot;Medium&quot;,&quot;Wide&quot;],&quot;default&quot;:&quot;Medium&quot;,&quot;section&quot;:&quot;Eyes&quot;},&quot;showNose&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Eyes&quot;},&quot;wander&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Calm&quot;,&quot;Curious&quot;,&quot;Playful&quot;],&quot;default&quot;:&quot;Curious&quot;,&quot;section&quot;:&quot;Time&quot;},&quot;hourColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#fe0101&quot;,&quot;options&quot;:[&quot;#F5B42E&quot;,&quot;#FF9E6B&quot;,&quot;#F47FA0&quot;],&quot;section&quot;:&quot;Time&quot;},&quot;minuteColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ff8f5f&quot;,&quot;options&quot;:[&quot;#7FD6C2&quot;,&quot;#9FD3E6&quot;,&quot;#F4B6C2&quot;],&quot;section&quot;:&quot;Time&quot;},&quot;trail&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;15s&quot;,&quot;30s&quot;,&quot;45s&quot;,&quot;60s&quot;],&quot;default&quot;:&quot;60s&quot;},&quot;pawColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E9DCCB&quot;,&quot;options&quot;:[&quot;#E9DCCB&quot;,&quot;#F4B6C2&quot;,&quot;#9FD3E6&quot;]},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#e9dccb&quot;,&quot;options&quot;:[&quot;#FF9E6B&quot;,&quot;#F47FA0&quot;,&quot;#7FD6C2&quot;]},&quot;showTicks&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;showDate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;$preview&quot;:{&quot;width&quot;:416,&quot;height&quot;:416}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.iv = setInterval(() => this.setState({ n: Date.now() }), 40);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+
+  // "HH:MM" or "HH:MM:SS" -> today at that time (ms); empty or invalid -> null (= now).
+  parseStart(txt) {
+    const m = /^\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*$/.exec(txt || '');
+    if (!m) return null;
+    const h = +m[1], mi = +m[2], s = m[3] ? +m[3] : 0;
+    if (h > 23 || mi > 59 || s > 59) return null;
+    const d = new Date();
+    d.setHours(h, mi, s, 0);
+    return d.getTime();
+  }
+
+  // Simulated clock: base time + elapsed real time * speed, frozen while paused.
+  // Re-anchors whenever the start time, run state or speed changes, so nothing jumps.
+  syncClock(real) {
+    const p = {
+      startAt: String(this.props.startAt ?? '').trim(),
+      running: this.props.running ?? true,
+      speed: Number(this.props.speed ?? '1') || 1
+    };
+    const c = this.clk;
+    if (!c) {
+      this.clk = { base: this.parseStart(p.startAt) ?? real, anchor: real, ...p };
+    } else {
+      const cur = c.base + (c.running ? (real - c.anchor) * c.speed : 0);
+      if (p.startAt !== c.startAt) {
+        this.clk = { base: this.parseStart(p.startAt) ?? real, anchor: real, ...p };
+      } else if (p.running !== c.running || p.speed !== c.speed) {
+        this.clk = { base: cur, anchor: real, ...p };
+      }
+    }
+    const k = this.clk;
+    return k.base + (k.running ? (real - k.anchor) * k.speed : 0);
+  }
+
+  // Casual blinks run on real time with a jittered interval, both eyes, quick and full.
+  casualLid(real, sim) {
+    const opt = this.props.casualBlink ?? '10s';
+    if (opt === 'Off') { this.nb = null; return 1; }
+    const every = parseInt(opt, 10) * 1000;
+    if (this.cbEvery !== every || this.nb == null) {
+      this.cbEvery = every;
+      this.nb = real + every * (0.6 + 0.8 * Math.random());
+    }
+    // Watch-accurate: the face redraws once per displayed second, so a blink is
+    // one whole frame with the eyes closed, starting on the next tick.
+    if (real >= this.nb) {
+      this.cbSec = Math.floor(sim / 1000) + 1;
+      this.nb = real + every * (0.6 + 0.8 * Math.random());
+    }
+    return Math.floor(sim / 1000) === this.cbSec ? 0.06 : 1;
+  }
+
+  renderVals() {
+    const real = Date.now();
+    const sim = this.syncClock(real);
+    const speed = this.clk.speed;
+    const d = new Date(sim);
+    const h24 = this.props.h24 ?? true;
+    let h = d.getHours();
+    if (!h24) { h = h % 12; if (h === 0) h = 12; }
+    const hh = h24 ? String(h).padStart(2, '0') : String(h);
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    const s = d.getSeconds();
+    const frac = ((sim % 1000) + 1000) % 1000 / 1000;
+    const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const pawColor = this.props.pawColor ?? '#E9DCCB';
+    const accent = this.props.accent ?? '#FF9E6B';
+    const N = parseInt(this.props.trail ?? '60s', 10) || 60;
+    const C = 208, SIZE = 16;
+    const outerRing = false;
+    const R = 180;
+    const hourColor = this.props.hourColor ?? '#F5B42E';
+    const minuteColor = this.props.minuteColor ?? '#7FD6C2';
+    const minute = d.getMinutes();
+    const hourSlot = (d.getHours() % 12) * 5 + Math.floor(minute / 12);
+
+    const at = (x, y, rot, scale, op, color) => ({
+      left: (x - SIZE / 2).toFixed(1),
+      top: (y - SIZE / 2).toFixed(1),
+      rot: rot.toFixed(1),
+      scale: scale.toFixed(3),
+      op: typeof op === 'string' ? op : op.toFixed(2),
+      color
+    });
+    const onRim = (i, r, rot, scale, color) => {
+      const th = i * 6 * Math.PI / 180;
+      return at(C + r * Math.sin(th), C - r * Math.cos(th), rot, scale, '1', color);
+    };
+
+    // Wandering seconds: a correlated random walk, one step per second.
+    // Heading changes through a slowly varying turn rate (inertia), so the cat walks in
+    // curves instead of jittering; near the edge it is steered back toward the centre.
+    const temper = ({
+      Calm: { sigma: 0.10, keep: 0.85 },
+      Curious: { sigma: 0.18, keep: 0.75 },
+      Playful: { sigma: 0.30, keep: 0.65 }
+    })[this.props.wander ?? 'Curious'] || { sigma: 0.18, keep: 0.75 };
+    const gauss = () => {
+      const u = 1 - Math.random(), v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    };
+    const STEP = 19, SOFT = 105, HARD = 135;
+    const stepOnce = (w) => {
+      w.turn = w.keep * w.turn + (1 - w.keep) * gauss() * w.sigma * 3;
+      w.heading += w.turn;
+      const dx = w.x - C, dy = w.y - C;
+      const dist = Math.hypot(dx, dy);
+      if (dist > SOFT) {
+        const toCentre = Math.atan2(-dx, dy); // heading 0 = up, clockwise positive
+        let diff = toCentre - w.heading;
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+        const k = Math.min(0.7, (dist - SOFT) / (HARD - SOFT) * 0.5);
+        w.heading += diff * k;
+        w.turn *= 0.5;
+      }
+      w.x += STEP * Math.sin(w.heading);
+      w.y -= STEP * Math.cos(w.heading);
+      w.side = -w.side;
+      const px = Math.cos(w.heading), py = Math.sin(w.heading);
+      w.steps.push({
+        x: w.x + w.side * 5 * px,
+        y: w.y + w.side * 5 * py,
+        rot: w.heading * 180 / Math.PI + (w.side < 0 ? -10 : 10)
+      });
+      if (w.steps.length > 60) w.steps.shift();
+      w.sec += 1;
+    };
+    const secNow = Math.floor(sim / 1000);
+    let w = this.walk;
+    if (!w || secNow < w.sec || secNow - w.sec > 120) {
+      w = this.walk = { x: C, y: C + 70, heading: Math.random() * 2 * Math.PI, turn: 0, side: 1, steps: [], sec: secNow - 60 };
+    }
+    w.sigma = temper.sigma; w.keep = temper.keep;
+    while (w.sec < secNow) stepOnce(w);
+
+    const paws = [];
+    const n = Math.min(N, w.steps.length);
+    for (let age = n - 1; age >= 0; age--) {
+      const st = w.steps[w.steps.length - 1 - age];
+      if (age === 0) {
+        paws.push(at(st.x, st.y, st.rot, 1 + 0.35 * Math.max(0, 1 - frac * 4), '1', accent));
+      } else {
+        paws.push(at(st.x, st.y, st.rot, 1, Math.max(0, 1 - age / (N - 1)), pawColor));
+      }
+    }
+    // Hour and minute stay on the rim like analog hands: hour inward, minute outward.
+    paws.push(onRim(hourSlot, R - 9, hourSlot * 6 + 90, 1.5, hourColor));
+    paws.push(onRim(minute, R + 9, minute * 6 + 90, 1.5, minuteColor));
+
+    const showTicks = (this.props.showTicks ?? true) && !outerRing;
+    const ticks = [];
+    if (showTicks) {
+      for (let q = 0; q < 12; q++) {
+        const th = q * 30 * Math.PI / 180;
+        const size = q === 0 ? 5 : 3;
+        const x = C + 201 * Math.sin(th);
+        const y = C - 201 * Math.cos(th);
+        ticks.push({ left: (x - size / 2).toFixed(1), top: (y - size / 2).toFixed(1), size: size });
+      }
+    }
+
+    // Lap blinks: ~1 s of real time. Minute rollover -> right (minutes) eye; hour -> both.
+    let leftLap = 1, rightLap = 1;
+    const lapOpt = this.props.lapBlink ?? 'Half';
+    if (lapOpt !== 'Off') {
+      const depth = lapOpt === 'Full' ? 0.94 : 0.5;
+      // Watch-accurate: held for two whole frames (seconds :00 and :01), no easing.
+      const dur = 2000;
+      const minPhase = ((sim % 60000) + 60000) % 60000;
+      const hourPhase = ((sim % 3600000) + 3600000) % 3600000;
+      if (minPhase < dur) rightLap = 1 - depth;
+      if (hourPhase < dur) { leftLap = 1 - depth; rightLap = leftLap; }
+    }
+    const casual = this.casualLid(real, sim);
+    const leftLid = Math.min(leftLap, casual);
+    const rightLid = Math.min(rightLap, casual);
+
+    const palettes = {
+      Amber: { c1: '#FFE27A', c2: '#F5B42E', c3: '#B8650F' },
+      Green: { c1: '#EEF7A6', c2: '#A9CF3E', c3: '#4E7A12' },
+      Blue: { c1: '#DDF3FF', c2: '#8EC9E8', c3: '#2F6E96' }
+    };
+    const iris = palettes[this.props.iris ?? 'Amber'] || palettes.Amber;
+    const gap = Number(this.props.gap ?? 184);
+    const eyeY = Number(this.props.eyeY ?? 196);
+    // Shapes are drawn as the right eye (inner corner toward the nose on the left); the left eye is its mirror.
+    const L = { left: (208 - gap / 2 - 60).toFixed(1), top: (eyeY - 40).toFixed(1), flip: -1, lid: leftLid.toFixed(3) };
+    const Rt = { left: (208 + gap / 2 - 60).toFixed(1), top: (eyeY - 40).toFixed(1), flip: 1, lid: rightLid.toFixed(3) };
+
+    return {
+      date: days[d.getDay()] + ' ' + d.getDate(),
+      paws, ticks, L, Rt, iris,
+      size: Number(this.props.size ?? 1),
+      tilt: Number(this.props.tilt ?? 0),
+      showDate: this.props.showDate ?? true,
+      showNose: this.props.showNose ?? true,
+      open: ({ Sleepy: 0.5, Relaxed: 0.72, Alert: 1, Wide: 1.15 })[this.props.open ?? 'Alert'] || 1,
+      pupilD: (() => {
+        const f0 = (v) => v.toFixed(1);
+        if ((this.props.pupil ?? 'Narrow') === 'Wide') {
+          // Dilated: a round pupil, a bit above the eye's centre.
+          const r = 28, cx = -2, cy = -3;
+          return 'M' + f0(cx - r) + ' ' + cy + 'A' + r + ' ' + r + ' 0 1 0 ' + f0(cx + r) + ' ' + cy +
+                 'A' + r + ' ' + r + ' 0 1 0 ' + f0(cx - r) + ' ' + cy + 'Z';
+        }
+        const w = ({ Slit: 2.5, Narrow: 5, Medium: 9 })[this.props.pupil ?? 'Narrow'] || 5;
+        const yb = 6 + w * 0.6, ym = -8 + w * 0.3;
+        const f = (v) => v.toFixed(1);
+        return 'M-2 -38C' + f(-2 + w) + ' -24 ' + f(-2 + w * 1.2) + ' ' + f(ym) + ' -2 ' + f(yb) +
+               'C' + f(-2 - w * 1.2) + ' ' + f(ym) + ' ' + f(-2 - w) + ' -24 -2 -38Z';
+      })(),
+      nose: { left: 194, top: (eyeY + 42).toFixed(1) }
+    };
+  }
+}
+</script>
+</body>
+</html>
