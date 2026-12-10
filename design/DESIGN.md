@@ -177,6 +177,8 @@ A small rounded triangle, 22 × 14 px, colour `#4A3A36`, centred under the eyes 
 | Lap blink depth | Half (lid at 50 %), Full (lid nearly shut, 6 % left), Off | Half |
 | Casual blink interval | Off, 3, 6, 10, 20, 30 s; each gap jittered by ±40 % | 10 s |
 
+On waking, the build draws the first casual blink from anywhere in the interval rather than a whole gap away: the watch is awake for seconds at a time, and the longer intervals would otherwise never show a blink.
+
 ### 6.3 Watch-accurate timing
 
 The watch redraws at most once per second in high power, so a blink is whole frames with no in-between states. The mockups now show exactly that: a casual blink is one closed frame starting on the next second tick; a lap blink is two frames.
