@@ -183,9 +183,8 @@ jobs:
           merge-multiple: true
 
       # Exactly the bundles the version check listed, one per released edition at its
-      # manifest's version, and nothing else: a missing edition, a bundle under
-      # or a bundle under another version,
-      # stops the release before it is created. The glob below would attach all of
+      # manifest's version, and nothing else: a missing edition, or a bundle
+      # under another version, stops the release before it is created. The glob below would attach all of
       # them without a word.
       - name: Check the bundles are the released editions'
         shell: bash

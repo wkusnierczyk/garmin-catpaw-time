@@ -41,7 +41,7 @@ jobs:
         run: make help
 
       # The release the Makefile names (GRAPHICS_TOOL_VERSION), by commit, and its Pillow:
-      # the artwork and the icons are compared pixel by pixel. --no-deps leaves out what only
+      # the artwork and the icons are compared with what this draws. --no-deps leaves out what only
       # the hero images need.
       - name: garmin-graphics-generator
         run: |
