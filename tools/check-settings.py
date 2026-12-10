@@ -8,6 +8,10 @@ something else on the phone than on the watch, and nothing else would notice. Fo
 the three must have the same key, name, values and default, in one order, and the phone's list
 must number its values 0, 1, 2, ... as the watch does. Every string they name must exist.
 
+And a value must do what its name says: the tables of source/Settings.mc and source/Eyes.mc
+that turn an index into seconds, a colour, a lid or a shape must follow the names' order. The
+colours are those of the palette in design/DESIGN.md §11.
+
 Pure Python, no SDK.
 """
 import re
@@ -18,6 +22,9 @@ OPTIONS = 'source/Options.mc'
 PHONE = 'resources/settings/settings.xml'
 PROPERTIES = 'resources/properties/properties.xml'
 STRINGS = 'resources/strings/strings.xml'
+SETTINGS = 'source/Settings.mc'
+EYES = 'source/Eyes.mc'
+DESIGN = 'design/DESIGN.md'
 # Storage with no setting: it keeps the property table there.
 MARKER = 'settingsSchema'
 
@@ -87,6 +94,35 @@ for key, name, values, default in on_watch:
     ok(default < len(values or [0, 1]), f"{key}'s default must be one of its values")
     missing = [s for s in [name] + (values or []) if s not in known]
     ok(not missing, f"{key}'s texts must be in {STRINGS}" + (f": {', '.join(missing)} missing" if missing else ""))
+
+print("\nWHAT THE VALUES DO")
+code = open(SETTINGS, encoding='utf-8').read()
+eyes = open(EYES, encoding='utf-8').read()
+values = {key: names for key, _, names, _ in on_watch}
+
+
+def table(name):
+    """The entries of one of Settings' constant arrays."""
+    body = re.search(rf'const {name} = \[(.*?)\]', code, re.S).group(1)
+    return [entry.strip() for entry in body.split(',')]
+
+
+def seconds(name):
+    return '0' if name == 'BlinkOff' else re.sub(r'\D', '', name)
+
+
+ok(table('TRAILS') == [seconds(n) for n in values['trailLength']], "TRAILS must be the seconds trailLength's values name")
+ok(table('CASUALS') == [seconds(n) for n in values['casualBlink']], "CASUALS must be the seconds casualBlink's values name")
+lids = {'BlinkHalf': 'Blink.HALF', 'BlinkFull': 'Blink.SHUT', 'BlinkOff': 'Blink.OPEN'}
+ok(table('LAPS') == [lids[n] for n in values['lapBlink']], "LAPS must be the lids lapBlink's values name")
+names, codes = re.search(r'\n\|( Cream \|.*)\n\|[:|-]+\n\|(.*)\n', open(DESIGN, encoding='utf-8').read()).groups()
+palette = dict(zip((n.strip() for n in names.split('|')), (c.strip(' `') for c in codes.split('|'))))
+palette.pop('', None)
+ok([c.replace('0x', '#') for c in table('PALETTE')] == [palette.get(n.removeprefix('Colour')) for n in values['hourColour']],
+   f"PALETTE must be the colours the values name, as {DESIGN} has them")
+ok(re.findall(r'Rez\.Drawables\.(Iris\w+)Left', eyes) == values['irisColour'], f"{EYES} must load the irises irisColour's values name")
+ok(re.findall(r'Rez\.Fonts\.Lids(\w+)', eyes) == [n.removeprefix('Eyes') for n in values['eyeOpenness']],
+   f"{EYES} must load the lids eyeOpenness's values name")
 
 print(f"\n{'ALL CONSISTENT' if not fail else f'{len(fail)} PROBLEM(S)'}\n")
 sys.exit(1 if fail else 0)
