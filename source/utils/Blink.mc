@@ -24,16 +24,18 @@ module Blink {
         return [minute == 0 ? depth : OPEN, depth];
     }
 
-    // The lower of two lids.
-    function lower(a as Lid, b as Lid) as Lid {
-        return a > b ? a : b;
-    }
-
     // The seconds to the next casual blink: `every`, give or take 40 %, where `random` is 0 to
     // 1. At least 2, so that the eyes open between two blinks.
     function gap(every as Number, random as Float) as Number {
         var seconds = (every * (0.6 + 0.8 * random) + 0.5).toNumber();
         return seconds < 2 ? 2 : seconds;
+    }
+
+    // The seconds to the first casual blink once the face is drawn again: anywhere from the next
+    // second to the whole interval, as if the cat had been blinking all along. With a whole gap
+    // each time, a glance would end before the longer intervals ever blinked.
+    function first(every as Number, random as Float) as Number {
+        return 1 + (random * (every - 1) + 0.5).toNumber();
     }
 
 }
@@ -48,7 +50,8 @@ class CasualBlink {
 
     // Whether the eyes are shut in the second `now`, a count of seconds; every is the interval
     // set, 0 for none, and random, 0 to 1, spreads the next gap. A second drawn twice gets one
-    // answer. A blink that fell due while nothing was drawn is dropped, not made up for.
+    // answer. A blink that fell due while nothing was drawn is dropped, and the next is drawn anew
+    // (Blink.first).
     function isShut(now as Number, every as Number, random as Float) as Boolean {
         if (every == 0) {
             _next = null;
@@ -64,8 +67,10 @@ class CasualBlink {
             _shutAt = now;
         }
         // A blink due further off than any gap is from another interval, or another time of day.
-        if (next == null || now >= next || next - now > Blink.gap(every, 1.0)) {
+        if (due) {
             _next = now + Blink.gap(every, random);
+        } else if (next == null || now > next || next - now > Blink.gap(every, 1.0)) {
+            _next = now + Blink.first(every, random);
         }
         return due;
     }

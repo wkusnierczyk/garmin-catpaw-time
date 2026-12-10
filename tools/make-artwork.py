@@ -34,14 +34,15 @@ Usage:
   tools/make-artwork.py --check    compare it with what would be written, pixel by pixel
 
 Needs Pillow, the version the Makefile names (GRAPHICS_PILLOW_VERSION): another may draw an
-edge differently, and --check compares pixels.
+edge differently, and --check compares pixels. The irises may differ by IRIS_ROUNDING: their
+shading is rounded from fractions, which another processor can work out a hair apart.
 """
 import math
 import os
 import re
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 # The round AMOLED resolutions of the manifests' products (docs/devices.md). A product with
@@ -102,6 +103,8 @@ FIBRES = 36
 FIBRE_FROM, FIBRE_TO, FIBRE_WIDTH, FIBRE_TURN = 9, 66, 0.9, 0.05
 FIBRE_LIGHT = ('#FFF6C4', 0.22)
 FIBRE_DARK = ('#6E3A08', 0.20)
+# Levels a channel of an iris may be off by, and still be the same drawing.
+IRIS_ROUNDING = 2
 IRIS_MARGIN = 3       # pixels drawn beyond the eye's edge
 SHADOW_TOP, SHADOW_END, SHADOW = -34, 6, 0.62
 
@@ -381,14 +384,22 @@ def directory(side):
     return f'resources-round-{side}x{side}'
 
 
+def alike(image, drawn):
+    """Whether two images are one drawing: to the pixel in greys, within IRIS_ROUNDING in colour."""
+    if image.mode != drawn.mode or image.size != drawn.size:
+        return False
+    if image.mode == 'L':
+        return image.tobytes() == drawn.tobytes()
+    return all(high <= IRIS_ROUNDING for _, high in ImageChops.difference(image, drawn).getextrema())
+
+
 def same(path, content):
     if not os.path.exists(path):
         return False
     if isinstance(content, str):
         return open(path, encoding='utf-8').read() == content
     with Image.open(path) as image:
-        return (image.mode == content.mode and image.size == content.size
-                and image.tobytes() == content.tobytes())
+        return alike(image, content)
 
 
 def main(arguments):
