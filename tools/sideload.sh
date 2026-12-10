@@ -445,7 +445,7 @@ cmd_install() {
 # The device log of a sideloaded app (wkusnierczyk/garmin-heartrate-time#68). The watch writes an app's System.println
 # lines to GARMIN/Apps/LOGS/<prg name>.TXT only if that file is already there, and a day
 # of measurements once ran without it and logged nothing. So make sideload calls this
-# after installing the development build; the store editions keep no log.
+# after installing the development build, once there is one (#9); nothing calls it until then.
 #
 # A log that is there is left exactly as it is, whatever its size: it holds what the
 # build logged so far, and sending would not replace it anyway but add a second object
