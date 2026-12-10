@@ -12,7 +12,7 @@ import Toybox.Lang;
 //
 // So these tests do not really test PropertyUtils.mc: they test that the resource
 // resources/properties/properties.xml is there and declares a property. Delete it, or empty
-// it out, and both tests below report ERROR rather than FAIL, because what they run into is
+// it out, and the tests below report ERROR rather than FAIL, because what they run into is
 // not an assertion but the uncatchable failure itself (wkusnierczyk/garmin-matrix-time#93).
 (:test)
 class PropertyUtilsTest {
